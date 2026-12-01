@@ -389,7 +389,7 @@
       try {
         let t;
         await Promise.race([
-          DB.createOrder({ id: pending.id, num: "0", ...body }),   // el número del día lo pone la base de datos
+          DB.createOrder({ id: pending.id, num: String(1000 + Math.floor(Math.random() * 9000)), ...body }),   // provisional: la base de datos lo cambia por el número del día
           new Promise((_, rej) => { t = setTimeout(() => rej(new Error("tiempo de espera")), 10000); }),
         ]).finally(() => clearTimeout(t));
         break;
