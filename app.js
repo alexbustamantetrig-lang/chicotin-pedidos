@@ -296,7 +296,7 @@
         <div class="sum"><div class="tot"><span>Total</span><span>${eur(subtotal() + envio())}</span></div></div>
         ${open ? "" : `<p class="warn">Ahora mismo estamos cerrados. ${closedText()}</p>`}
         <button class="btn btn--red btn--confirm" type="submit" ${open ? "" : "disabled"}>${open ? `Confirmar pedido · ${eur(subtotal() + envio())}` : "Cerrado ahora"}</button>
-        <p class="legal">Tus datos solo se usan para preparar este pedido.</p>
+        <p class="legal">Tus datos solo se usan para preparar este pedido. <a href="legal.html#privacidad" target="_blank" rel="noopener">Privacidad</a></p>
       </form>
     `);
     const form = $("#cf");
