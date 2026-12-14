@@ -48,6 +48,11 @@ Para probar fuera de horario, pon `modoPruebas: true` en `carta.js` (y vuelve a 
 - Tras actualizar el código, vuelve a ejecutar `supabase/esquema.sql` entero en el SQL Editor (se puede repetir sin problema).
 - Antes de dárselo al restaurante: `modoPruebas: false` en `carta.js`.
 
+## Privacidad y borrado de pedidos
+- `legal.html`: política de privacidad y aviso legal. Los huecos en amarillo se rellenan con los datos del restaurante antes de lanzar.
+- `supabase/borrado-12-meses.sql`: tarea diaria (pg_cron, 04:30 UTC) que borra los pedidos con más de 12 meses, como promete `legal.html`.
+  Se ejecuta una vez en Supabase → SQL Editor, después de `esquema.sql`. Si cambias el plazo, cámbialo también en `legal.html`.
+
 ## Siguiente fase (cuando haga falta)
 - Menú del día leído de un Google Sheets que ellos editan desde el móvil.
 - Avisos automáticos por la API de WhatsApp Business, límite de pedidos por franja y pago online.
