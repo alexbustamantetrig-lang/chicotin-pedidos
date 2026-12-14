@@ -5,21 +5,19 @@ llega al panel de cocina (Supabase), con enlace de seguimiento para el cliente. 
 
 ## Archivos
 - `index.html`, `styles.css`, `app.js`: la página.
-- `carta.js`: **lo único que se edita normalmente**: platos, precios, horario, menú del día y número de WhatsApp.
+- `carta.js`: **lo único que se edita normalmente**: platos, precios, horario, menú del día y `modoPruebas` (true solo para probar con el local cerrado).
 - `montaje/`: marcador para enseñar el botón "Pedir online" encima de chicotin.com, solo en tu navegador.
 
 ## Probar en local
 Arranca el servidor `chicotin-pedidos` (puerto 5483) y abre http://localhost:5483
 
-Con `whatsapp: ""` en `carta.js` (modo demo), WhatsApp se abre y eliges tú el destinatario: mándatelo a ti mismo.
-Para la demo con el dueño, pon tu móvil (`"34600123456"`) y verás cómo llega el pedido.
+Para probar fuera de horario, pon `modoPruebas: true` en `carta.js` (y vuelve a `false` al terminar).
 
 ## Subirlo (gratis)
 1. Crea un repositorio en GitHub (por ejemplo `chicotin-pedidos`) y sube esta carpeta.
 2. Entra en vercel.com con tu cuenta de GitHub → *Add New Project* → elige el repo → *Deploy*.
    Te da una URL tipo `chicotin-pedidos.vercel.app`. Cada cambio que subas a GitHub se publica solo.
 3. Cuando el dueño diga que sí:
-   - En `carta.js`, pon el número de WhatsApp del restaurante.
    - En Vercel → *Settings → Domains*, añade `pedidos.chicotin.com`.
    - Quien gestione su dominio añade el registro DNS: `CNAME  pedidos  →  cname.vercel-dns.com`.
    - El diseñador pone un botón "Pedir online" que enlace a `https://pedidos.chicotin.com`.
@@ -28,8 +26,8 @@ Para la demo con el dueño, pon tu móvil (`"34600123456"`) y verás cómo llega
 ## Panel de cocina y seguimiento
 - `panel.html`: app del restaurante con pestañas: En cocina (los pedidos entran solos desde la cola, `capacidadCocina` a la vez; elegir repartidor, varios a la vez) · En cola (solo para cancelar) → En reparto (ruta por repartidor, "ha vuelto") → Caja (facturado hoy, efectivo por repartidor, medias y saldo de los últimos 30 días),
   con aviso sonoro de pedido nuevo y botón 💬 para avisar al cliente por WhatsApp con un toque.
-- `seguimiento.html?id=…`: el cliente ve en directo en qué paso va su pedido. El enlace sale en el WhatsApp
-  del pedido y en la pantalla final.
+- `seguimiento.html?id=…`: el cliente ve en directo en qué paso va su pedido. El enlace sale en la pantalla final
+  del pedido.
 - `db.js`: sin Supabase funciona en **modo demo** (los pedidos solo se ven en el mismo navegador).
 
 ### Conectar Supabase (para que el panel reciba pedidos de cualquier móvil)

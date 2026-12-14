@@ -5,6 +5,9 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
   const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+  // Anti-bots: una persona tarda bastante más de 3 s entre abrir la página y confirmar un pedido
+  // (el carrito no se guarda, así que siempre hay que elegir platos antes).
+  const PAGE_START = Date.now(), MIN_MS = 3000;
 
   const state = {
     mode: "domicilio",
@@ -289,6 +292,7 @@
           </div>
           <p class="pay-hint" id="pay-hint"></p></div>
         <div class="field"><label for="f-notas">Notas o alergias <span style="font-weight:400;color:var(--muted)">(opcional)</span></label><textarea id="f-notas" name="notas" maxlength="500" placeholder="Sin cebolla, timbre roto, alergia al gluten…"></textarea></div>
+        <div class="hp" aria-hidden="true"><label for="f-web">Deja este campo vacío</label><input id="f-web" name="web_ref" tabindex="-1" autocomplete="off"></div>
         <div class="sum"><div class="tot"><span>Total</span><span>${eur(subtotal() + envio())}</span></div></div>
         ${open ? "" : `<p class="warn">Ahora mismo estamos cerrados. ${closedText()}</p>`}
         <button class="btn btn--red btn--confirm" type="submit" ${open ? "" : "disabled"}>${open ? `Confirmar pedido · ${eur(subtotal() + envio())}` : "Cerrado ahora"}</button>
@@ -307,6 +311,9 @@
     hint();
     form.addEventListener("submit", e => {
       e.preventDefault();
+      // Trampa para bots: campo oculto relleno o envío imposible de rápido. No se guarda nada,
+      // pero se le enseña un "recibido" para que el bot no lo intente de otra forma.
+      if (form.web_ref.value.trim() || Date.now() - PAGE_START < MIN_MS) return fakeDone();
       let ok = true;
       form.querySelectorAll("[required]").forEach(inp => {
         const v = inp.value.trim();
@@ -324,6 +331,11 @@
       localStorage.setItem("chicotin-form", JSON.stringify(state.form));
       send(data);
     });
+  }
+
+  function fakeDone() {
+    openSheet(`<div class="done"><p class="eyebrow">Pedido recibido</p><h2 style="margin-right:0">¡Gracias!</h2></div>`);
+    state.cart = []; renderCartbar(); refreshBadges();
   }
 
   const FULL_MSG = () => `Ahora mismo tenemos la cocina a tope y no podemos coger más pedidos. Vuelve a intentarlo en unos minutos o llámanos al <a href="tel:+34${C.telefono.replace(/\D/g, "")}">${C.telefono}</a>.`;
